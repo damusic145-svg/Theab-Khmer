@@ -1,0 +1,9 @@
+{
+  "name": "khmer-wedding-website-builder-pro",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/start.mjs dev",
+    "start": "node scripts/start.mjs start"
+  }
+}

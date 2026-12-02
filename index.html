@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>សិរីមង្គល ២០២៦ — បង្កើតធៀបការឌីជីថល Graphic Design 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Kantumruy+Pro:wght@300;400;500;600;700&family=Metal&family=Montserrat:wght@400;500;600;700&family=Moul&family=Moulpali&family=Preahvihea&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #1A080C;
+      --bg-crimson: #2B0D14;
+      --bg-plum: #3E121B;
+      --bg-cream: #FCF8F0;
+      --gold: #D4AF37;
+      --gold-light: #FFF3C4;
+      --gold-warm: #F5D77F;
+      --amber: #E5A93B;
+      --ink: #2B1715;
+      --muted: #6C524E;
+      --card: rgba(255, 255, 255, 0.94);
+      --border: rgba(212, 175, 55, 0.3);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Kantumruy Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    input { font-family: inherit; }
+
+    /* Keyframes */
+    @keyframes khmerAurora2026 {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    @keyframes shimmerGold {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes royalSpinSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    @keyframes kbachBreathe {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    @keyframes lotus3DFall {
+      0% { transform: translateY(-10vh) translateX(0) rotate(0deg) scale(0.85); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(108vh) translateX(48px) rotate(320deg) scale(1.08); opacity: 0; }
+    }
+    @keyframes lanternRise {
+      0% { transform: translateY(105vh) translateX(0) scale(0.8); opacity: 0; }
+      18% { opacity: 0.88; }
+      82% { opacity: 0.8; }
+      100% { transform: translateY(-14vh) translateX(-32px) scale(1.05); opacity: 0; }
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45), 0 12px 28px rgba(0, 0, 0, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 0 14px rgba(212, 175, 55, 0), 0 16px 36px rgba(212, 175, 55, 0.35); transform: scale(1.04); }
+    }
+    @keyframes ribbonPullLeft {
+      0% { transform: translateX(0) rotate(0deg) scaleX(1); opacity: 1; }
+      45% { transform: translateX(-38px) rotate(-14deg) scaleX(0.9); opacity: 0.95; }
+      100% { transform: translateX(-160px) rotate(-32deg) scaleX(0.35); opacity: 0; }
+    }
+    @keyframes ribbonPullRight {
+      0% { transform: translateX(0) rotate(0deg) scaleX(1); opacity: 1; }
+      45% { transform: translateX(38px) rotate(14deg) scaleX(0.9); opacity: 0.95; }
+      100% { transform: translateX(160px) rotate(32deg) scaleX(0.35); opacity: 0; }
+    }
+    @keyframes bowUntieCenter {
+      0% { transform: scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: scale(1.18) rotate(8deg); opacity: 0.9; }
+      100% { transform: scale(0.25) translateY(-30px) rotate(-24deg); opacity: 0; }
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Ambient floating container */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .ambient-particle {
+      position: absolute;
+      top: -10vh;
+      will-change: transform, opacity;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    /* Top Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(26, 8, 12, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      color: #FDF9F0;
+    }
+    .nav-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D4AF37, #F5D77F);
+      color: #2B0D14;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: 'Moul', 'Kantumruy Pro', sans-serif;
+      font-size: 0.92rem;
+      color: #F5D77F;
+      line-height: 1.5;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: rgba(253, 249, 240, 0.68);
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.65rem;
+      font-size: 0.86rem;
+      color: rgba(253, 249, 240, 0.84);
+    }
+    .nav-links a:hover { color: #F5D77F; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 999px;
+      padding: 0.55rem 1.15rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border: none;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AF37 0%, #F5D77F 52%, #E5A93B 100%);
+      color: #2B0D14;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+    }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFF3C4;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .btn-outline-gold {
+      background: transparent;
+      color: #FFF3C4;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    /* Hero Section + Fixed Symmetrical Kbach Frame */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #1A080C 0%, #3E121B 45%, #2B0D14 78%, #140609 100%);
+      background-size: 200% 200%;
+      animation: khmerAurora2026 14s ease infinite;
+      color: #FDF9F0;
+      padding: 1.5rem 1rem 4.25rem;
+      overflow: hidden;
+    }
+    .hero-frame {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 16px;
+      padding: 3.1rem 1.25rem 3.5rem;
+      background: radial-gradient(circle at 50% 24%, rgba(212, 175, 55, 0.14), transparent 64%);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.1), 0 28px 80px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }
+    .hero-mandala {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 560px;
+      height: 560px;
+      opacity: 0.14;
+      pointer-events: none;
+      animation: royalSpinSlow 72s linear infinite;
+    }
+    .kbach-corner {
+      position: absolute;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      z-index: 4;
+      animation: kbachBreathe 4.2s ease-in-out infinite;
+    }
+    .kbach-tl { top: 14px; left: 14px; }
+    .kbach-tr { top: 14px; right: 14px; }
+    .kbach-bl { bottom: 14px; left: 14px; }
+    .kbach-br { bottom: 14px; right: 14px; }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      max-width: 960px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .angkor-crest {
+      width: 132px;
+      height: 64px;
+      margin: 0 auto 0.75rem;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(212, 175, 55, 0.35));
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.36rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(212, 175, 55, 0.12);
+      color: #F5D77F;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    /* Fixed 2-line Khmer Hero Title with zero diacritic clipping */
+    .hero-title {
+      font-family: 'Moul', 'Preahvihea', sans-serif;
+      font-weight: 400;
+      font-size: 1.12rem;
+      line-height: 1.9;
+      margin: 0 auto 1.1rem;
+    }
+    .hero-title span {
+      display: block;
+      padding: 0.25em 0.35em;
+      background: linear-gradient(90deg, #D4AF37 0%, #FFF3C4 35%, #F5D77F 70%, #D4AF37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerGold 5s linear infinite;
+      white-space: nowrap;
+    }
+    .hero-title span + span { margin-top: 0.25rem; }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 1.75rem;
+      font-size: 0.96rem;
+      color: rgba(253, 249, 240, 0.86);
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+    }
+    .hero-cta-row .btn {
+      padding: 0.82rem 1.6rem;
+      font-size: 0.92rem;
+    }
+
+    /* Ambient Motion + Envelope Opening Control Bar inside Hero */
+    .control-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.85rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+    }
+    .control-label {
+      font-size: 0.74rem;
+      color: #F5D77F;
+      font-weight: 600;
+      margin-right: 0.25rem;
+    }
+    .chip {
+      border-radius: 999px;
+      padding: 0.34rem 0.78rem;
+      font-size: 0.74rem;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(26, 8, 12, 0.65);
+      color: rgba(253, 249, 240, 0.86);
+      transition: all 0.2s ease;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, #D4AF37, #F5D77F);
+      color: #2B0D14;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    /* Section wrapper */
+    .section {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 4rem 1.25rem;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+    }
+    .section-tag {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.14);
+      color: #8B5A12;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 0.7rem;
+    }
+    .section-title {
+      font-family: 'Moul', 'Kantumruy Pro', sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.75;
+      color: #2B0D14;
+      margin-bottom: 0.6rem;
+    }
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Showcase Grid */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+    .studio-panel {
+      background: #FFFFFF;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(43, 13, 20, 0.08);
+    }
+    .panel-block + .panel-block {
+      margin-top: 1.35rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(212, 175, 55, 0.28);
+    }
+    .panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #3E121B;
+      margin-bottom: 0.65rem;
+    }
+    .guest-input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .guest-input {
+      flex: 1;
+      padding: 0.62rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid rgba(139, 90, 18, 0.28);
+      background: #FFFDF8;
+      color: var(--ink);
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .guest-input:focus { border-color: #D4AF37; box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16); }
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .light-chip {
+      border-radius: 999px;
+      padding: 0.36rem 0.82rem;
+      font-size: 0.76rem;
+      border: 1px solid rgba(139, 90, 18, 0.22);
+      background: #FCF8F0;
+      color: #4A2520;
+      transition: all 0.18s ease;
+    }
+    .light-chip.active {
+      background: #3E121B;
+      color: #FFF3C4;
+      border-color: #3E121B;
+      font-weight: 600;
+    }
+
+    /* Device Frame Preview */
+    .device-shell-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .device-switcher {
+      display: inline-flex;
+      padding: 0.3rem;
+      border-radius: 999px;
+      background: #EFE7DA;
+      gap: 0.25rem;
+    }
+    .device-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: transparent;
+      color: #5E433F;
+    }
+    .device-btn.active {
+      background: #2B0D14;
+      color: #F5D77F;
+    }
+    .device-frame {
+      width: 100%;
+      max-width: 390px;
+      min-height: 610px;
+      background: #1A080C;
+      border-radius: 36px;
+      padding: 12px;
+      border: 2px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 30px 70px rgba(43, 13, 20, 0.28);
+      transition: max-width 0.35s ease;
+      position: relative;
+    }
+    .device-frame.tablet { max-width: 560px; border-radius: 26px; }
+    .device-frame.desktop { max-width: 100%; border-radius: 18px; }
+    .device-screen {
+      width: 100%;
+      min-height: 584px;
+      border-radius: 26px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--tpl-bg, #2B0D14);
+      color: var(--tpl-text, #FFF8EC);
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+    .device-frame.tablet .device-screen { border-radius: 18px; }
+    .device-frame.desktop .device-screen { border-radius: 12px; }
+
+    /* Interactive Envelope Gate Overlay inside Device Screen */
+    .env-gate {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 1.25rem 1.4rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .env-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(165deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.56));
+      backdrop-filter: blur(4px);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .env-door-left { left: 0; border-right: 1px solid rgba(212, 175, 55, 0.28); }
+    .env-door-right { right: 0; border-left: 1px solid rgba(212, 175, 55, 0.28); }
+    .env-gate.opening .env-door-left { transform: translateX(-105%); opacity: 0; }
+    .env-gate.opening .env-door-right { transform: translateX(105%); opacity: 0; }
+
+    /* Ribbon Overlay for Ribbon-Untie & All 6 Opening Animations */
+    .ribbon-stage {
+      position: relative;
+      z-index: 5;
+      margin: 0.75rem auto;
+      width: 100%;
+      max-width: 310px;
+      padding: 1rem 0.75rem;
+    }
+    .silk-band-h {
+      position: relative;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.75rem 0;
+    }
+    .silk-strap {
+      height: 12px;
+      flex: 1;
+      background: linear-gradient(180deg, #F7DF8D 0%, #D4AF37 52%, #9F7416 100%);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+      border-radius: 4px;
+    }
+    .silk-bow {
+      position: relative;
+      z-index: 6;
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      border: 2px solid #FFF3C4;
+      background: radial-gradient(circle at 30% 30%, #F7DF8D, #B5821A);
+      color: #2B0D14;
+      font-weight: 800;
+      font-size: 0.74rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: sealPulse 2.4s ease-in-out infinite;
+    }
+    .env-gate.opening .silk-strap-l { animation: ribbonPullLeft 0.9s forwards; }
+    .env-gate.opening .silk-strap-r { animation: ribbonPullRight 0.9s forwards; }
+    .env-gate.opening .silk-bow { animation: bowUntieCenter 0.75s forwards; }
+
+    .guest-nameplate {
+      position: relative;
+      z-index: 5;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      border-radius: 14px;
+      padding: 0.65rem 0.9rem;
+      margin: 0.4rem auto;
+      max-width: 290px;
+    }
+    .guest-nameplate-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      opacity: 0.85;
+    }
+    .guest-nameplate-val {
+      font-family: 'Moul', 'Kantumruy Pro', sans-serif;
+      font-size: 0.96rem;
+      color: var(--tpl-accent, #F5D77F);
+      line-height: 1.75;
+    }
+
+    /* Opened Inner Screen */
+    .opened-card-view {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      padding: 1.15rem;
+      overflow-y: auto;
+    }
+    .opened-card-view.active { display: flex; }
+    .inner-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      justify-content: center;
+      margin-bottom: 0.9rem;
+    }
+    .inner-tab {
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: inherit;
+      padding: 0.28rem 0.62rem;
+      font-size: 0.7rem;
+    }
+    .inner-tab.active {
+      background: var(--tpl-accent, #D4AF37);
+      color: #1A080C;
+      font-weight: 700;
+      border-color: transparent;
+    }
+    .card-cover-box {
+      flex: 1;
+      border-radius: 18px;
+      border: 1.5px solid var(--tpl-accent, #D4AF37);
+      padding: 1.15rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    /* 21 Graphic Design 2027 Templates Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 2rem;
+    }
+    .templates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      gap: 1.35rem;
+    }
+    .tpl-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      border: 1px solid rgba(43, 13, 20, 0.1);
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(43, 13, 20, 0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .tpl-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 44px rgba(43, 13, 20, 0.14);
+      border-color: rgba(212, 175, 55, 0.65);
+    }
+    .tpl-card.selected {
+      border: 2px solid #D4AF37;
+      box-shadow: 0 18px 42px rgba(212, 175, 55, 0.25);
+    }
+
+    /* 8 Distinct Poster Preview Styles */
+    .poster-box {
+      position: relative;
+      height: 220px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      color: var(--p-text);
+      background: var(--p-bg);
+    }
+    .poster-badge {
+      align-self: flex-start;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 0.2rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--p-accent);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      z-index: 2;
+    }
+    .poster-center {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .poster-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .poster-km-title {
+      font-family: 'Moul', 'Kantumruy Pro', sans-serif;
+      font-size: 0.78rem;
+      margin-top: 0.35rem;
+      line-height: 1.6;
+    }
+    .poster-variant-tag {
+      font-size: 0.65rem;
+      opacity: 0.85;
+      z-index: 2;
+      align-self: flex-end;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Variant-specific visual shapes */
+    .variant-imperial-sash::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1.5px solid var(--p-accent);
+      border-radius: 10px;
+    }
+    .variant-arch-editorial .poster-center {
+      border: 1.5px solid var(--p-accent);
+      border-radius: 999px 999px 14px 14px;
+      padding: 0.85rem 1.2rem;
+      margin: 0.3rem 1.4rem;
+    }
+    .variant-poster-asymmetric::after {
+      content: "2027";
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      font-size: 4.5rem;
+      font-weight: 800;
+      opacity: 0.11;
+      letter-spacing: -0.04em;
+    }
+    .variant-duotone-split::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 44%;
+      background: var(--p-accent);
+      opacity: 0.22;
+    }
+    .variant-celestial-halo::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 152px;
+      height: 152px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      border: 1.5px dashed var(--p-accent);
+      opacity: 0.75;
+    }
+    .variant-keepsake-stamp .poster-center {
+      border: 2px dotted var(--p-accent);
+      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .variant-glass-prism .poster-center {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      padding: 0.75rem 1.1rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+    .variant-sculptural-2027::before {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-left: 5px solid var(--p-accent);
+      border-bottom: 5px solid var(--p-accent);
+      opacity: 0.75;
+    }
+
+    .tpl-meta {
+      padding: 1rem 1.1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .tpl-name-km {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #2B0D14;
+    }
+    .tpl-name-en {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .tpl-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+    .tpl-actions button {
+      flex: 1;
+      padding: 0.48rem 0.65rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid rgba(43, 13, 20, 0.14);
+      background: #FCF8F0;
+      color: #2B0D14;
+    }
+    .tpl-actions button.primary {
+      background: #2B0D14;
+      color: #F5D77F;
+      border-color: #2B0D14;
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      background: #2B0D14;
+      color: #F5D77F;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      overflow: hidden;
+      padding: 0.85rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      white-space: nowrap;
+      font-size: 0.86rem;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    /* Pricing + FAQ */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .price-card {
+      background: #FFFFFF;
+      border-radius: 22px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      padding: 1.8rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .price-card.featured {
+      background: linear-gradient(155deg, #2B0D14, #3E121B);
+      color: #FDF9F0;
+      border-color: #D4AF37;
+      box-shadow: 0 24px 54px rgba(43, 13, 20, 0.25);
+    }
+    .price-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #D4AF37;
+    }
+    .price-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+    }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(43, 13, 20, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 1rem 1.2rem;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #2B0D14;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-a {
+      display: none;
+      padding: 0 1.2rem 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Modal Envelope Opening Preview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 4, 7, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      border-radius: 26px;
+      border: 1.5px solid rgba(212, 175, 55, 0.55);
+      background: #2B0D14;
+      color: #FDF9F0;
+      padding: 1.4rem;
+      position: relative;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    footer {
+      background: #140609;
+      color: rgba(253, 249, 240, 0.72);
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    /* Floating MP3 Music Player */
+    .music-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0.9rem 0.55rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(26, 8, 12, 0.94);
+      border: 1.5px solid rgba(212, 175, 55, 0.65);
+      color: #FFF8EC;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      max-width: calc(100vw - 32px);
+    }
+    .music-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #D4AF37, #F5D77F);
+      color: #2B0D14;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .hero-title { font-size: 2.3rem; }
+      .hero-frame { padding: 3.6rem 2.4rem 4rem; }
+      .kbach-corner { width: 82px; height: 82px; }
+    }
+    @media (min-width: 768px) {
+      .nav-links { display: flex; }
+      .hero-title { font-size: 2.8rem; }
+      .section-title { font-size: 1.85rem; }
+    }
+    @media (min-width: 1024px) {
+      .hero-title { font-size: 3.15rem; }
+      .showcase-grid { grid-template-columns: 1.05fr 0.95fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating 3D Khmer Ambient Layer -->
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">♔</span>
+        <div>
+          <div class="brand-title">សិរីមង្គល ២០២៦</div>
+          <div class="brand-sub">ធៀបការឌីជីថលខ្មែរ • Graphic Design 2027</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase">សាកល្បងធៀបការ</a>
+        <a href="#templates">ម៉ូត ២១+ ឆ្នាំ ២០២៧</a>
+        <a href="#pricing">តម្លៃសេវា</a>
+        <a href="#faq">សំណួរញឹកញាប់</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost-dark" href="http://localhost:3000/invite/dara-and-sophea">មើលគំរូធៀបការ</a>
+        <a class="btn btn-gold" href="http://localhost:3000/login">ចាប់ផ្តើម ២០២៧</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Fixed Symmetrical Rounded Frame & 2-Line Unclipped Title -->
+  <section class="hero" id="top">
+    <div class="hero-frame">
+      <!-- Symmetrical Kbach Corner Ornaments (transforms on inner <g> so kbachBreathe never clips/pokes out) -->
+      <svg class="kbach-corner kbach-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g>
+          <path d="M10 92 L10 30 Q10 10 30 10 L92 10" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 76 L18 32 Q18 18 32 18 L76 18" stroke="#F5D77F" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M18 44 C26 42, 34 34, 36 22 C40 34, 48 40, 62 42 C46 46, 36 52, 34 68 C32 54, 24 48, 18 44 Z" fill="rgba(212,175,55,0.22)" stroke="#F5D77F" stroke-width="1.3" />
+          <circle cx="24" cy="24" r="3" fill="#FFF3C4" />
+        </g>
+      </svg>
+      <svg class="kbach-corner kbach-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g transform="translate(120,0) scale(-1,1)">
+          <path d="M10 92 L10 30 Q10 10 30 10 L92 10" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 76 L18 32 Q18 18 32 18 L76 18" stroke="#F5D77F" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M18 44 C26 42, 34 34, 36 22 C40 34, 48 40, 62 42 C46 46, 36 52, 34 68 C32 54, 24 48, 18 44 Z" fill="rgba(212,175,55,0.22)" stroke="#F5D77F" stroke-width="1.3" />
+          <circle cx="24" cy="24" r="3" fill="#FFF3C4" />
+        </g>
+      </svg>
+      <svg class="kbach-corner kbach-bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g transform="translate(0,120) scale(1,-1)">
+          <path d="M10 92 L10 30 Q10 10 30 10 L92 10" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 76 L18 32 Q18 18 32 18 L76 18" stroke="#F5D77F" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M18 44 C26 42, 34 34, 36 22 C40 34, 48 40, 62 42 C46 46, 36 52, 34 68 C32 54, 24 48, 18 44 Z" fill="rgba(212,175,55,0.22)" stroke="#F5D77F" stroke-width="1.3" />
+          <circle cx="24" cy="24" r="3" fill="#FFF3C4" />
+        </g>
+      </svg>
+      <svg class="kbach-corner kbach-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <g transform="translate(120,120) scale(-1,-1)">
+          <path d="M10 92 L10 30 Q10 10 30 10 L92 10" stroke="#D4AF37" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 76 L18 32 Q18 18 32 18 L76 18" stroke="#F5D77F" stroke-width="1" stroke-dasharray="4 4" />
+          <path d="M18 44 C26 42, 34 34, 36 22 C40 34, 48 40, 62 42 C46 46, 36 52, 34 68 C32 54, 24 48, 18 44 Z" fill="rgba(212,175,55,0.22)" stroke="#F5D77F" stroke-width="1.3" />
+          <circle cx="24" cy="24" r="3" fill="#FFF3C4" />
+        </g>
+      </svg>
+
+      <!-- Rotating Angkor Mandala Halo -->
+      <svg class="hero-mandala" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <circle cx="100" cy="100" r="88" stroke="#D4AF37" stroke-width="1" stroke-dasharray="5 5" />
+        <circle cx="100" cy="100" r="64" stroke="#F5D77F" stroke-width="1" />
+        <polygon points="100,8 114,44 150,24 134,62 174,62 144,90 178,118 140,126 154,164 118,144 100,186 82,144 46,164 60,126 22,118 56,90 26,62 66,62 50,24 86,44" stroke="#D4AF37" stroke-width="0.9" fill="none" />
+      </svg>
+
+      <div class="hero-content">
+        <!-- Angkor Crest -->
+        <svg class="angkor-crest" viewBox="0 0 180 80" fill="none" aria-hidden="true">
+          <path d="M35 66 L43 38 L51 66 M61 66 L71 26 L81 66 M84 66 L90 12 L96 66 M99 66 L109 26 L119 66 M129 66 L137 38 L145 66" stroke="#F5D77F" stroke-width="2" fill="rgba(212,175,55,0.18)" />
+          <line x1="22" y1="68" x2="158" y2="68" stroke="#D4AF37" stroke-width="2" />
+          <circle cx="90" cy="10" r="3" fill="#FFF3C4" />
+        </svg>
+
+        <div class="hero-pill">✨ រចនាបថ Animation ខ្មែរ ២០២៧ • ម៉ូតធៀប Graphic Design 2027</div>
+
+        <h1 class="hero-title">
+          <span>បង្កើតធៀបការឌីជីថល</span>
+          <span>ដ៏ស្រស់ស្អាត និងទាន់សម័យ</span>
+        </h1>
+
+        <p class="hero-sub">
+          ធៀបការឌីជីថលខ្មែរសម័យថ្មី៖ ម៉ូត ២១ មានកន្លែងដាក់ឈ្មោះភ្ញៀវអញ្ជើញ
+          និងចលនាបើកស្រោមសំបុត្រ ៦ បែប (រួមទាំងចលនាស្រាយខ្សែបូសូត្រចេញពីសំបុត្រ)។
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-gold" href="http://localhost:3000/login">សាកល្បងបង្កើតធៀបការភ្លាមៗ →</a>
+          <a class="btn btn-outline-gold" href="#showcase">សាកល្បងស្រាយខ្សែបូបើកធៀប</a>
+          <a class="btn btn-ghost-dark" href="http://localhost:3000">បើកប្រព័ន្ធ Builder (Port 3000)</a>
+        </div>
+
+        <!-- Ambient Motion Switcher -->
+        <div class="control-strip">
+          <span class="control-label">ចលនាអេក្រង់ 3D:</span>
+          <button class="chip active" data-ambient="lotus">ផ្កាឈូកមាស 3D</button>
+          <button class="chip" data-ambient="lanterns">គោមមង្គលហោះ</button>
+          <button class="chip" data-ambient="stardust">ផ្កាភ្ញីអង្គរ</button>
+          <button class="chip" data-ambient="none">ស្ងប់ស្ងាត់</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Running Feature Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>🎀 ចលនាស្រាយខ្សែបូសូត្រចេញពីសំបុត្រ</span>
+      <span>•</span>
+      <span>🪪 កន្លែងដាក់ឈ្មោះភ្ញៀវផ្ទាល់ខ្លួន (?guest=)</span>
+      <span>•</span>
+      <span>🎨 ម៉ូត Graphic Design 2027 ចំនួន ២១+ ប្លែកៗ</span>
+      <span>•</span>
+      <span>💳 ផ្ញើចំណងដៃតាម KHQR</span>
+      <span>•</span>
+      <span>📍 ផែនទី Google Maps & RSVP</span>
+      <span>•</span>
+      <span>🎀 ចលនាស្រាយខ្សែបូសូត្រចេញពីសំបុត្រ</span>
+      <span>•</span>
+      <span>🪪 កន្លែងដាក់ឈ្មោះភ្ញៀវផ្ទាល់ខ្លួន (?guest=)</span>
+      <span>•</span>
+      <span>🎨 ម៉ូត Graphic Design 2027 ចំនួន ២១+ ប្លែកៗ</span>
+    </div>
+  </div>
+
+  <!-- Interactive Studio & Envelope Opening Showcase -->
+  <section class="section" id="showcase">
+    <div class="section-head">
+      <div class="section-tag">LIVE STUDIO 2027 PREVIEW</div>
+      <h2 class="section-title">សាកល្បងដាក់ឈ្មោះភ្ញៀវ និងចលនាស្រាយខ្សែបូបើកធៀប</h2>
+      <p class="section-desc">បញ្ចូលឈ្មោះភ្ញៀវ ជ្រើសរើសម៉ូត Graphic Design 2027 និងជ្រើសចលនាបើកស្រោមសំបុត្រ ៦ បែប រួចចុចបើកធៀបនៅលើអេក្រង់ផ្ទាល់។</p>
+    </div>
+
+    <div class="showcase-grid">
+      <!-- Left Interactive Controls -->
+      <div class="studio-panel">
+        <div class="panel-block">
+          <div class="panel-label">
+            <span>១. កន្លែងដាក់ឈ្មោះភ្ញៀវកិត្តិយស (Guest Nameplate)</span>
+            <span style="font-size:0.74rem; color:#8B5A12;">បង្ហាញលើសំបុត្រ & ធៀប</span>
+          </div>
+          <div class="guest-input-row">
+            <input id="guestInput" class="guest-input" type="text" value="លោក សុខ វិបុល និងភរិយា" placeholder="បញ្ចូលឈ្មោះភ្ញៀវ..." />
+          </div>
+          <div class="pill-grid">
+            <button class="light-chip guest-preset" data-guest="លោក សុខ វិបុល និងភរិយា">លោក សុខ វិបុល និងភរិយា</button>
+            <button class="light-chip guest-preset" data-guest="លោកស្រី ចាន់ ម៉ាលី">លោកស្រី ចាន់ ម៉ាលី</button>
+            <button class="light-chip guest-preset" data-guest="កញ្ញា រស្មី តារា">កញ្ញា រស្មី តារា</button>
+            <button class="light-chip guest-preset" data-guest="Mr. & Mrs. Dara Sok">Mr. &amp; Mrs. Dara Sok</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-label">
+            <span>២. ចលនាបើកធៀប ៦ បែប (Envelope Opening Animations)</span>
+          </div>
+          <div class="pill-grid" id="openingStyleGrid">
+            <button class="light-chip active" data-open-style="ribbon-untie">🎀 ស្រាយខ្សែបូសូត្រ</button>
+            <button class="light-chip" data-open-style="wax-seal-burst">💮 បំបែកត្រាក្រមួន</button>
+            <button class="light-chip" data-open-style="curtain-royal">🎭 បើកវាំងននរាជវាំង</button>
+            <button class="light-chip" data-open-style="lotus-bloom-unfold">🪷 ផ្កាឈូករីកត្រដែត</button>
+            <button class="light-chip" data-open-style="sliding-doors-angkor">🏛️ រំកិលទ្វារអង្គរ</button>
+            <button class="light-chip" data-open-style="origami-prism-2027">💎 ផ្នត់ក្រដាស 2027</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-label">
+            <span>៣. ជ្រើសរើសម៉ូតលិខិតរហ័ស (2027 Featured Palettes)</span>
+            <span id="activeTemplateName" style="font-size:0.75rem; color:#8B5A12;">រាជសិរី អង្គរ (Imperial Sash)</span>
+          </div>
+          <div class="pill-grid" id="quickTemplatePills"></div>
+        </div>
+
+        <div class="panel-block" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <button id="replayEnvelopeBtn" class="btn btn-gold" style="flex:1;">🎀 ចាប់ផ្តើមម្តងទៀត (បិទស្រោមសំបុត្រ)</button>
+          <button id="openModalShowcaseBtn" class="btn btn-outline-gold" style="color:#2B0D14; border-color:#D4AF37;">✨ បើកផ្ទាំងធំពេញ</button>
+        </div>
+      </div>
+
+      <!-- Right Live Device Preview -->
+      <div class="device-shell-wrap">
+        <div class="device-switcher">
+          <button class="device-btn active" data-device="phone">ទូរស័ព្ទ</button>
+          <button class="device-btn" data-device="tablet">iPad / ថេប្លេត</button>
+          <button class="device-btn" data-device="desktop">កុំព្យូទ័រ</button>
+        </div>
+
+        <div class="device-frame" id="deviceFrame">
+          <div class="device-screen" id="deviceScreen">
+            <!-- Closed Envelope View with Interactive Ribbon / Doors -->
+            <div class="env-gate" id="envGate">
+              <div class="env-door env-door-left"></div>
+              <div class="env-door env-door-right"></div>
+
+              <div style="position:relative; z-index:5;">
+                <div style="font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--tpl-accent, #F5D77F);" id="envBadgeText">2027 • IMPERIAL SASH</div>
+                <div style="font-family:'Moul', sans-serif; font-size:0.95rem; margin-top:0.35rem; line-height:1.7;">សិរីមង្គលអាពាហ៍ពិពាហ៍</div>
+                <div style="font-family:'Cormorant Garamond', serif; font-size:1.55rem; font-weight:700; margin-top:0.2rem;">Dara &amp; Sophea</div>
+              </div>
+
+              <!-- Personalized Guest Nameplate -->
+              <div class="guest-nameplate">
+                <div class="guest-nameplate-label">សូមគោរពអញ្ជើញ / Cordially Invited</div>
+                <div class="guest-nameplate-val" id="previewGuestName">លោក សុខ វិបុល និងភរិយា</div>
+              </div>
+
+              <!-- Ribbon Untie & Open Trigger -->
+              <div class="ribbon-stage">
+                <div class="silk-band-h" id="ribbonBand">
+                  <div class="silk-strap silk-strap-l"></div>
+                  <button class="silk-bow" id="openEnvelopeTrigger" title="ចុចដើម្បីបើកធៀប">
+                    <span id="triggerIcon" style="font-size:1.15rem;">🎀</span>
+                    <span id="triggerLabel">ស្រាយខ្សែបូ</span>
+                  </button>
+                  <div class="silk-strap silk-strap-r"></div>
+                </div>
+                <div style="font-size:0.74rem; opacity:0.86; margin-top:0.45rem;" id="openingStyleHint">
+                  ចុចលើបូសូត្រមាស ដើម្បីស្រាយខ្សែបូចេញពីស្រោមសំបុត្រ
+                </div>
+              </div>
+
+              <div style="position:relative; z-index:5; font-size:0.72rem; opacity:0.8;">
+                ថ្ងៃអាទិត្យ ទី ១៤ ខែកុម្ភៈ ឆ្នាំ ២០២៧ • Chroy Changvar, Phnom Penh
+              </div>
+            </div>
+
+            <!-- Opened Card Inner View -->
+            <div class="opened-card-view" id="openedCardView">
+              <div class="inner-tabs" id="innerTabs">
+                <button class="inner-tab active" data-tab="invite">លិខិតអញ្ជើញ</button>
+                <button class="inner-tab" data-tab="schedule">កម្មវិធី</button>
+                <button class="inner-tab" data-tab="gallery">វិចិត្រសាល</button>
+                <button class="inner-tab" data-tab="location">ផែនទី</button>
+                <button class="inner-tab" data-tab="rsvp">ចំណងដៃ &amp; RSVP</button>
+              </div>
+              <div class="card-cover-box" id="openedTabContent"></div>
+              <button id="closeBackToEnvelopeBtn" style="margin-top:0.75rem; border-radius:999px; border:1px solid rgba(255,255,255,0.28); background:rgba(0,0,0,0.25); color:inherit; padding:0.45rem 0.9rem; font-size:0.76rem;">
+                ↺ បិទស្រោមសំបុត្រ និងមើលចលនាម្តងទៀត
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21+ Graphic Design 2027 Templates Gallery -->
+  <section class="section" id="templates" style="padding-top:1.5rem;">
+    <div class="section-head">
+      <div class="section-tag">២១+ ម៉ូត GRAPHIC DESIGN 2027</div>
+      <h2 class="section-title">ម៉ូតធៀបការ ២១ បែប ខុសៗគ្នាទាំងរចនាបថ និងស៊ុម</h2>
+      <p class="section-desc">រាល់ម៉ូតនីមួយៗមាន Layout ខុសគ្នា (Imperial Sash, Arch Editorial, Poster Asymmetric, Duotone Split, Celestial Halo, Keepsake Stamp, Glass Prism, Sculptural 2027)។ ចុចជ្រើសរើសដើម្បីសាកល្បងភ្លាមៗ!</p>
+    </div>
+
+    <div class="filter-bar" id="categoryFilterBar">
+      <button class="light-chip active" data-cat="All">ទាំងអស់ (២១)</button>
+      <button class="light-chip" data-cat="Royal">រាជវង្ស / Royal</button>
+      <button class="light-chip" data-cat="Heritage">ប្រពៃណី / Heritage</button>
+      <button class="light-chip" data-cat="Floral">បុប្ផា / Floral</button>
+      <button class="light-chip" data-cat="Luxury">ប្រណិត / Luxury</button>
+      <button class="light-chip" data-cat="Modern">ទំនើប / Modern 2027</button>
+    </div>
+
+    <div class="templates-grid" id="templatesGrid"></div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <div class="section-tag">កញ្ចប់សេវាកម្ម</div>
+      <h2 class="section-title">តម្លៃសមរម្យ ប្រើប្រាស់បានភ្លាមៗ</h2>
+      <p class="section-desc">ជ្រើសរើសកញ្ចប់ដែលសាកសមនឹងកម្មវិធីមង្គលការរបស់អ្នក ជាមួយតំណភ្ជាប់ផ្ញើទៅភ្ញៀវមានឈ្មោះរៀងៗខ្លួន។</p>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div style="font-weight:700; color:#8B5A12;">Starter • ចាប់ផ្តើម</div>
+        <div class="price-val">$0 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ សាកល្បង</span></div>
+        <ul class="price-list">
+          <li>✓ សាកល្បងម៉ូតធៀប ២១+ បែប 2027</li>
+          <li>✓ កែសម្រួលឈ្មោះគូស្វាមីភរិយា &amp; ពេលវេលា</li>
+          <li>✓ ចលនាស្រាយខ្សែបូបើកសំបុត្រ</li>
+        </ul>
+        <a class="btn btn-gold" href="http://localhost:3000/login">សាកល្បងឥតគិតថ្លៃ</a>
+      </div>
+
+      <div class="price-card featured">
+        <div style="font-weight:700; color:#F5D77F;">Royal 2027 • ពេញនិយម</div>
+        <div class="price-val">$29 <span style="font-size:0.85rem; opacity:0.75; font-weight:500;">/ កម្មវិធី</span></div>
+        <ul class="price-list">
+          <li>✓ ប្រើម៉ូត Graphic Design 2027 ទាំង ២១ បែប</li>
+          <li>✓ តំណភ្ជាប់ដាក់ឈ្មោះភ្ញៀវគ្មានដែនកំណត់ (?guest=)</li>
+          <li>✓ ចលនាបើកសំបុត្រ ៦ បែប + ភ្លេងការស្វ័យប្រវត្តិ</li>
+          <li>✓ ផែនទី Google Maps, KHQR ចំណងដៃ &amp; RSVP Dashboard</li>
+        </ul>
+        <a class="btn btn-gold" href="http://localhost:3000/login">ជ្រើសរើសកញ្ចប់ Royal</a>
+      </div>
+
+      <div class="price-card">
+        <div style="font-weight:700; color:#8B5A12;">Studio &amp; Planner</div>
+        <div class="price-val">$99 <span style="font-size:0.85rem; color:var(--muted); font-weight:500;">/ គណនី</span></div>
+        <ul class="price-list">
+          <li>✓ បង្កើតធៀបការជូនអតិថិជនច្រើនគូ</li>
+          <li>✓ Export បញ្ជីភ្ញៀវ &amp; ចំណងដៃ Excel / CSV</li>
+          <li>✓ Custom Domain និង QR Code កម្រិត HD</li>
+        </ul>
+        <a class="btn btn-gold" href="http://localhost:3000/login">ទំនាក់ទំនងប្រើប្រាស់</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" id="faq" style="padding-top:1rem;">
+    <div class="section-head">
+      <div class="section-tag">FAQ</div>
+      <h2 class="section-title">សំណួរដែលតែងតែសួរ</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-q">តើអាចដាក់ឈ្មោះភ្ញៀវផ្សេងៗគ្នាលើ Link តែមួយបានឬទេ? <span>+</span></button>
+        <div class="faq-a">បាន! ប្រព័ន្ធគាំទ្រតំណភ្ជាប់ដាក់ឈ្មោះភ្ញៀវដោយស្វ័យប្រវត្តិ <code>?guest=ឈ្មោះភ្ញៀវ</code> ដែលនឹងបង្ហាញលើស្រោមសំបុត្រមុនបើក និងលើក្របធៀបការតែម្តង។</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">តើមានចលនាស្រាយខ្សែបូចេញពីសំបុត្រ និងចលនាផ្សេងទៀតមែនទេ? <span>+</span></button>
+        <div class="faq-a">បាទ មាន ៦ បែប៖ ស្រាយខ្សែបូសូត្រ (Ribbon Untie), បំបែកត្រាក្រមួន (Wax Seal Burst), បើកវាំងននរាជវាំង (Royal Curtain), ផ្កាឈូករីកត្រដែត (Lotus Bloom), រំកិលទ្វារអង្គរ (Angkor Sliding Doors) និងផ្នត់ក្រដាស 2027 (Origami Prism)។</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">តើភ្ញៀវអាចផ្ញើចំណងដៃតាម KHQR និងបញ្ជាក់ការចូលរួម (RSVP) បានទេ? <span>+</span></button>
+        <div class="faq-a">បានពេញលេញ មានទាំងប៊ូតុងបង្ហាញ ABA / ACLEDA KHQR Code, ផែនទី Google Maps ទៅកាន់ភោជនីយដ្ឋាន និងទម្រង់ផ្ញើពាក្យជូនពរភ្ជាប់មកជាមួយ។</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Envelope Preview Modal -->
+  <div class="modal-backdrop" id="envelopeModal">
+    <div class="modal-card">
+      <button id="closeModalBtn" style="position:absolute; top:12px; right:14px; background:rgba(255,255,255,0.12); color:#FFF3C4; border:none; width:32px; height:32px; border-radius:999px; font-weight:700;">✕</button>
+      <div style="text-align:center; margin-bottom:0.85rem;">
+        <div style="font-size:0.74rem; color:#F5D77F;">FULLSCREEN ENVELOPE SIMULATION</div>
+        <h3 style="font-family:'Moul', sans-serif; font-size:1.05rem; margin-top:0.2rem;" id="modalTplTitle">រាជសិរី អង្គរ</h3>
+      </div>
+      <div id="modalStage" style="border-radius:18px; padding:1.4rem 1rem; border:1px solid rgba(212,175,55,0.45); text-align:center; background:var(--tpl-bg, #2B0D14); color:var(--tpl-text, #FFF8EC);">
+        <div style="font-size:0.78rem; opacity:0.85;">គោរពជូន៖</div>
+        <div style="font-family:'Moul', sans-serif; font-size:1.05rem; color:var(--tpl-accent, #F5D77F); margin:0.25rem 0 0.8rem;" id="modalGuestName">លោក សុខ វិបុល និងភរិយា</div>
+        <div id="modalBodyCopy" style="font-size:0.88rem; line-height:1.8;">
+          សូមគោរពអញ្ជើញភ្ញៀវកិត្តិយសចូលរួមពិធីមង្គលការរបស់ <strong style="color:var(--tpl-accent, #F5D77F);">សុខ ដារ៉ា &amp; ចាន់ សុភា</strong>
+          នៅថ្ងៃអាទិត្យ ទី ១៤ ខែកុម្ភៈ ឆ្នាំ ២០២៧ វេលាម៉ោង ៥:០០ ល្ងាច។
+        </div>
+        <div style="margin-top:1.1rem; display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap;">
+          <a href="http://localhost:3000/invite/dara-and-sophea" class="btn btn-gold">បើកធៀបពេញលើ Next.js</a>
+          <a href="http://localhost:3000/login" class="btn btn-ghost-dark">ចូលកែសម្រួល</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating MP3 Audio Player -->
+  <div class="music-float" id="musicFloat">
+    <button class="music-toggle-btn" id="musicToggleBtn" title="ចាក់ / ផ្អាកចម្រៀង">▶</button>
+    <div style="overflow:hidden;">
+      <div style="font-size:0.78rem; font-weight:700; color:#F5D77F; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">ម្ចាស់បេះដូង</div>
+      <div style="font-size:0.68rem; opacity:0.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">នី រតនា • MP3</div>
+    </div>
+  </div>
+  <audio id="weddingAudio" src="frontend/public/audio/mchas-besdong.mp3" loop preload="auto"></audio>
+
+  <footer>
+    <div style="font-family:'Moul', sans-serif; color:#F5D77F; margin-bottom:0.4rem;">សិរីមង្គល ២០២៦ • KHMER WEDDING WEBSITE BUILDER PRO</div>
+    <div>© 2026–2027 រចនាបថ Animation ខ្មែរ • ២១+ ម៉ូតធៀបការឌីជីថល Graphic Design 2027</div>
+  </footer>
+
+  <script>
+    const TEMPLATES = [
+      { id: 'royal-khmer', nameKm: 'រាជសិរី អង្គរ', nameEn: 'Imperial Sash 2027', cat: 'Royal', variant: 'imperial-sash', bg: '#3E121B', text: '#FFF8EC', accent: '#D4AF37', badge: '2027 • IMPERIAL SASH' },
+      { id: 'champagne-palace', nameKm: 'មហាប្រាសាទ មាស', nameEn: 'Champagne Arch', cat: 'Luxury', variant: 'arch-editorial', bg: '#F7F1E5', text: '#2D1E18', accent: '#C6922B', badge: '2027 • ARCH EDITORIAL' },
+      { id: 'sunset-angkor', nameKm: 'ថ្ងៃលិចអង្គរវត្ត', nameEn: 'Angkor Poster Brutal', cat: 'Heritage', variant: 'poster-asymmetric', bg: '#5C1E14', text: '#FFF3E4', accent: '#F29F3D', badge: '2027 • POSTER 27' },
+      { id: 'emerald-lotus', nameKm: 'ឈូកខៀវ មរកត', nameEn: 'Emerald Duotone', cat: 'Floral', variant: 'duotone-split', bg: '#0E3A2F', text: '#F4FBF7', accent: '#D8B44A', badge: '2027 • DUOTONE SPLIT' },
+      { id: 'celestial-gold', nameKm: 'ដួងច័ន្ទ សិរីមង្គល', nameEn: 'Celestial Halo', cat: 'Royal', variant: 'celestial-halo', bg: '#101833', text: '#F7F5FF', accent: '#E9C46A', badge: '2027 • CELESTIAL HALO' },
+      { id: 'romduol-blossom', nameKm: 'បុប្ផារំដួល ២០២៧', nameEn: 'Romduol Keepsake', cat: 'Floral', variant: 'keepsake-stamp', bg: '#FDF4E7', text: '#422219', accent: '#C46D3B', badge: '2027 • KEEPSAKE STAMP' },
+      { id: 'glass-ivory-2027', nameKm: 'កែវគ្រីស្តាល់ ភ្លឺថ្លា', nameEn: 'Crystal Glass Prism', cat: 'Modern', variant: 'glass-prism', bg: 'linear-gradient(135deg,#252B48,#445069)', text: '#FFFFFF', accent: '#A8E6CF', badge: '2027 • GLASS PRISM' },
+      { id: 'obsidian-sculpt', nameKm: 'ស្ថាបត្យកម្ម ខ្មៅមាស', nameEn: 'Sculptural Obsidian', cat: 'Modern', variant: 'sculptural-2027', bg: '#141416', text: '#F5F2EB', accent: '#E0B85A', badge: '2027 • SCULPTURAL' },
+      { id: 'crimson-velvet', nameKm: 'វល្លិ៍មាស ក្រហម', nameEn: 'Crimson Sash', cat: 'Royal', variant: 'imperial-sash', bg: '#5A0E1B', text: '#FFF5EB', accent: '#F2C14E', badge: '2027 • ROYAL SASH' },
+      { id: 'porcelain-rose', nameKm: 'កុលាប ព័រសឺឡែន', nameEn: 'Porcelain Arch', cat: 'Floral', variant: 'arch-editorial', bg: '#FCEEEF', text: '#3F1D24', accent: '#B85D6E', badge: '2027 • SOFT ARCH' },
+      { id: 'mekong-indigo', nameKm: 'ទន្លេមេគង្គ ខៀវជ្រៅ', nameEn: 'Mekong Asymmetric', cat: 'Heritage', variant: 'poster-asymmetric', bg: '#182F49', text: '#F2F7FC', accent: '#E3B23C', badge: '2027 • MEKONG PRINT' },
+      { id: 'jade-silk', nameKm: 'សូត្របៃតង ថ្មមរកត', nameEn: 'Jade Duotone', cat: 'Heritage', variant: 'duotone-split', bg: '#1F493D', text: '#F5FBF8', accent: '#F0C987', badge: '2027 • SILK SPLIT' },
+      { id: 'midnight-royal', nameKm: 'រាត្រីប្រាសាទពេជ្រ', nameEn: 'Midnight Halo', cat: 'Luxury', variant: 'celestial-halo', bg: '#17122B', text: '#F6F3FF', accent: '#F3C669', badge: '2027 • ROYAL HALO' },
+      { id: 'terracotta-clay', nameKm: 'ដីឥដ្ឋ បុរាណកាល', nameEn: 'Banteay Srei Stamp', cat: 'Heritage', variant: 'keepsake-stamp', bg: '#5E2B22', text: '#FFF4EB', accent: '#E8B878', badge: '2027 • SANDSTONE' },
+      { id: 'aurora-pearl', nameKm: 'គុជខ្យង អូរ៉ូរ៉ា', nameEn: 'Pearl Glass 2027', cat: 'Modern', variant: 'glass-prism', bg: 'linear-gradient(135deg,#3A2449,#643A6B)', text: '#FFF7FD', accent: '#F7C8E0', badge: '2027 • AURORA GLASS' },
+      { id: 'ivory-monolith', nameKm: 'សិលាចារឹក ស្អាតស្អំ', nameEn: 'Ivory Sculpt 2027', cat: 'Modern', variant: 'sculptural-2027', bg: '#F4EFE6', text: '#1F1B18', accent: '#9E6F21', badge: '2027 • EDITORIAL' },
+      { id: 'gold-brocade', nameKm: 'ហូលផាមួង ព្រះរាជ', nameEn: 'Royal Brocade Sash', cat: 'Royal', variant: 'imperial-sash', bg: '#3B2314', text: '#FFF7E8', accent: '#F2C94C', badge: '2027 • BROCADE' },
+      { id: 'jasmine-garden', nameKm: 'សួនម្លិះ សិរីសួស្តី', nameEn: 'Jasmine Garden Arch', cat: 'Floral', variant: 'arch-editorial', bg: '#EEF5EC', text: '#1D3324', accent: '#5A8F5D', badge: '2027 • BOTANICAL' },
+      { id: 'copper-minimal', nameKm: 'ទង់ដែង ទាន់សម័យ', nameEn: 'Copper Poster', cat: 'Luxury', variant: 'poster-asymmetric', bg: '#2C1D19', text: '#FAF1EA', accent: '#D9825B', badge: '2027 • COPPER POSTER' },
+      { id: 'sapphire-crest', nameKm: 'ត្បូងកណ្តៀង រាជសីហ៍', nameEn: 'Sapphire Duotone', cat: 'Luxury', variant: 'duotone-split', bg: '#152B52', text: '#F2F6FF', accent: '#E7C266', badge: '2027 • SAPPHIRE' },
+      { id: 'champagne-prism', nameKm: 'ស្រាសាំប៉ាញ គ្រីស្តាល់', nameEn: 'Champagne Prism 2027', cat: 'Modern', variant: 'glass-prism', bg: 'linear-gradient(135deg,#473322,#705238)', text: '#FFF9F0', accent: '#FCE38A', badge: '2027 • CHAMPAGNE 27' }
+    ];
+
+    const OPENING_META = {
+      'ribbon-untie': { icon: '🎀', label: 'ស្រាយខ្សែបូ', hint: 'ចុចលើបូសូត្រមាស ដើម្បីស្រាយខ្សែបូចេញពីស្រោមសំបុត្រ' },
+      'wax-seal-burst': { icon: '💮', label: 'បំបែកត្រា', hint: 'ចុចលើត្រាក្រមួនរាជវាំង ដើម្បីបំបែកសោបើកធៀប' },
+      'curtain-royal': { icon: '🎭', label: 'បើកវាំងនន', hint: 'ចុចដើម្បីទាញវាំងននក្រហមមាសចេញពីឆ្វេងស្តាំ' },
+      'lotus-bloom-unfold': { icon: '🪷', label: 'រីកផ្កាឈូក', hint: 'ចុចដើម្បីពន្លាត្របកផ្កាឈូកមាសដ៏ស្រស់ស្អាត' },
+      'sliding-doors-angkor': { icon: '🏛️', label: 'បើកទ្វារអង្គរ', hint: 'ចុចដើម្បីរំកិលទ្វារប្រាសាទឆ្លាក់ក្បាច់ភ្ញីទេស' },
+      'origami-prism-2027': { icon: '💎', label: 'បើកផ្នត់ 2027', hint: 'ចុចដើម្បីបើកសន្លឹកធៀប Graphic Design 2027' }
+    };
+
+    const TAB_BODIES = {
+      invite: (t, g) => `
+        <div style="font-size:0.68rem; color:${t.accent}; letter-spacing:0.12em;">${t.badge}</div>
+        <h3 style="font-family:'Moul', sans-serif; font-size:0.95rem; margin:0.35rem 0; line-height:1.7;">លិខិតអញ្ជើញមង្គលការ</h3>
+        <div style="font-size:0.74rem; padding:0.28rem 0.7rem; border-radius:999px; border:1px solid ${t.accent}; margin-bottom:0.65rem;">ជូន៖ ${g}</div>
+        <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.55rem; width:100%; margin:0.2rem 0 0.65rem;">
+          <div style="border:1px solid ${t.accent}; border-radius:14px; padding:0.6rem 0.45rem; background:rgba(255,255,255,0.06);">
+            <div style="width:46px; height:46px; margin:0 auto 0.35rem; border-radius:999px; border:2px solid ${t.accent}; display:grid; place-items:center; font-family:'Moul',sans-serif; color:${t.accent}; background:rgba(0,0,0,0.18);">ស</div>
+            <div style="font-size:0.62rem; color:${t.accent};">កូនប្រុសនាម</div>
+            <div style="font-family:'Moul',sans-serif; font-size:0.78rem; margin-top:0.15rem;">សុខ ដារ៉ា</div>
+            <div style="font-size:0.64rem; opacity:0.78;">Sok Dara</div>
+          </div>
+          <div style="border:1px solid ${t.accent}; border-radius:14px; padding:0.6rem 0.45rem; background:rgba(255,255,255,0.06);">
+            <div style="width:46px; height:46px; margin:0 auto 0.35rem; border-radius:999px; border:2px solid ${t.accent}; display:grid; place-items:center; font-family:'Moul',sans-serif; color:${t.accent}; background:rgba(0,0,0,0.18);">ច</div>
+            <div style="font-size:0.62rem; color:${t.accent};">កូនស្រីនាម</div>
+            <div style="font-family:'Moul',sans-serif; font-size:0.78rem; margin-top:0.15rem;">ចាន់ សុភា</div>
+            <div style="font-size:0.64rem; opacity:0.78;">Chan Sophea</div>
+          </div>
+        </div>
+        <p style="font-size:0.74rem; opacity:0.88;">ថ្ងៃអាទិត្យ ទី១៤ កុម្ភៈ ២០២៧ • សាលមហោស្រពជ្រោយចង្វារ</p>
+      `,
+      schedule: (t) => `
+        <h3 style="font-family:'Moul', sans-serif; font-size:1rem; color:${t.accent}; margin-bottom:0.7rem;">កម្មវិធីសិរីមង្គល</h3>
+        <div style="text-align:left; font-size:0.8rem; display:grid; gap:0.5rem; width:100%;">
+          <div>☀️ <strong>០៦:៣០ ព្រឹក</strong> — ពិធីហែជំនូន និងកាត់សក់</div>
+          <div>🙏 <strong>០៩:៣០ ព្រឹក</strong> — ពិធីសំពះផ្ទឹម និងបង្វិលពពិល</div>
+          <div>🥂 <strong>០៥:០០ ល្ងាច</strong> — ទទួលស្វាគមន៍ភ្ញៀវកិត្តិយស &amp; ពិសាភោជនាហារ</div>
+        </div>
+      `,
+      gallery: (t) => `
+        <h3 style="font-family:'Moul', sans-serif; font-size:1rem; color:${t.accent}; margin-bottom:0.7rem;">វិចិត្រសាល Pre-Wedding</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; width:100%;">
+          <div style="height:90px; border-radius:12px; border:1px solid ${t.accent}; display:grid; place-items:center; background:rgba(255,255,255,0.08); font-size:0.76rem;">រូបភាពប្រពៃណី ១</div>
+          <div style="height:90px; border-radius:12px; border:1px solid ${t.accent}; display:grid; place-items:center; background:rgba(255,255,255,0.08); font-size:0.76rem;">រូបភាពសម័យ ២</div>
+          <div style="height:90px; border-radius:12px; border:1px solid ${t.accent}; display:grid; place-items:center; background:rgba(255,255,255,0.08); font-size:0.76rem;">រូបភាពអង្គរ ៣</div>
+          <div style="height:90px; border-radius:12px; border:1px solid ${t.accent}; display:grid; place-items:center; background:rgba(255,255,255,0.08); font-size:0.76rem;">រូបភាព 2027 ៤</div>
+        </div>
+      `,
+      location: (t) => `
+        <h3 style="font-family:'Moul', sans-serif; font-size:1rem; color:${t.accent}; margin-bottom:0.55rem;">ទីតាំងកម្មវិធី</h3>
+        <p style="font-size:0.82rem;">មជ្ឈមណ្ឌលសន្និបាតជ្រោយចង្វារ (អគារ A)<br/>ខណ្ឌជ្រោយចង្វារ រាជធានីភ្នំពេញ</p>
+        <div style="margin-top:0.85rem; padding:0.6rem 1rem; border-radius:12px; border:1px solid ${t.accent}; font-size:0.78rem;">📍 បើកផែនទី Google Maps នាំផ្លូវ</div>
+      `,
+      rsvp: (t) => `
+        <h3 style="font-family:'Moul', sans-serif; font-size:1rem; color:${t.accent}; margin-bottom:0.55rem;">ចំណងដៃ KHQR &amp; RSVP</h3>
+        <div style="width:110px; height:110px; border-radius:14px; background:#FFFFFF; color:#1A080C; display:grid; place-items:center; font-weight:800; font-size:0.78rem; margin:0.4rem auto; border:2px solid ${t.accent};">ABA KHQR<br/>Scan 2027</div>
+        <p style="font-size:0.78rem; opacity:0.88;">បញ្ជាក់ការចូលរួម និងផ្ញើពាក្យជូនពរគូស្វាមីភរិយា</p>
+      `
+    };
+
+    let selectedTemplate = TEMPLATES[0];
+    let selectedOpenStyle = 'ribbon-untie';
+    let selectedCategory = 'All';
+    let selectedTab = 'invite';
+    let guestName = 'លោក សុខ វិបុល និងភរិយា';
+
+    const deviceScreen = document.getElementById('deviceScreen');
+    const envGate = document.getElementById('envGate');
+    const openedCardView = document.getElementById('openedCardView');
+    const openedTabContent = document.getElementById('openedTabContent');
+
+    function applyTemplateToPreview(tpl) {
+      selectedTemplate = tpl;
+      deviceScreen.style.setProperty('--tpl-bg', tpl.bg);
+      deviceScreen.style.setProperty('--tpl-text', tpl.text);
+      deviceScreen.style.setProperty('--tpl-accent', tpl.accent);
+      document.getElementById('envBadgeText').textContent = tpl.badge;
+      document.getElementById('activeTemplateName').textContent = `${tpl.nameKm} (${tpl.nameEn})`;
+      document.getElementById('modalTplTitle').textContent = `${tpl.nameKm} • ${tpl.nameEn}`;
+      const modalStage = document.getElementById('modalStage');
+      modalStage.style.setProperty('--tpl-bg', tpl.bg);
+      modalStage.style.setProperty('--tpl-text', tpl.text);
+      modalStage.style.setProperty('--tpl-accent', tpl.accent);
+      renderOpenedTab();
+      renderTemplatesGrid();
+      renderQuickPills();
+    }
+
+    function updateGuestDisplay(val) {
+      guestName = (val || '').trim() || 'ភ្ញៀវកិត្តិយស';
+      document.getElementById('previewGuestName').textContent = guestName;
+      document.getElementById('modalGuestName').textContent = guestName;
+      renderOpenedTab();
+    }
+
+    function renderOpenedTab() {
+      openedTabContent.innerHTML = TAB_BODIES[selectedTab](selectedTemplate, guestName);
+    }
+
+    function triggerEnvelopeOpen() {
+      envGate.classList.add('opening');
+      playWeddingMp3();
+      setTimeout(() => {
+        envGate.style.display = 'none';
+        openedCardView.classList.add('active');
+        renderOpenedTab();
+      }, 760);
+    }
+
+    const weddingAudio = document.getElementById('weddingAudio');
+    const musicToggleBtn = document.getElementById('musicToggleBtn');
+    function playWeddingMp3() {
+      if (!weddingAudio) return;
+      weddingAudio.play().then(() => {
+        if (musicToggleBtn) musicToggleBtn.textContent = '❚❚';
+      }).catch(() => {});
+    }
+    if (musicToggleBtn && weddingAudio) {
+      musicToggleBtn.addEventListener('click', () => {
+        if (weddingAudio.paused) {
+          playWeddingMp3();
+        } else {
+          weddingAudio.pause();
+          musicToggleBtn.textContent = '▶';
+        }
+      });
+    }
+
+    function resetEnvelopeClosed() {
+      openedCardView.classList.remove('active');
+      envGate.style.display = 'flex';
+      envGate.classList.remove('opening');
+    }
+
+    function renderQuickPills() {
+      const box = document.getElementById('quickTemplatePills');
+      box.innerHTML = TEMPLATES.slice(0, 8).map(t => `
+        <button class="light-chip ${t.id === selectedTemplate.id ? 'active' : ''}" onclick="selectTplById('${t.id}')">${t.nameKm}</button>
+      `).join('');
+    }
+
+    function renderTemplatesGrid() {
+      const grid = document.getElementById('templatesGrid');
+      const items = selectedCategory === 'All' ? TEMPLATES : TEMPLATES.filter(t => t.cat === selectedCategory);
+      grid.innerHTML = items.map(t => `
+        <article class="tpl-card ${t.id === selectedTemplate.id ? 'selected' : ''}">
+          <div class="poster-box variant-${t.variant}" style="--p-bg:${t.bg}; --p-text:${t.text}; --p-accent:${t.accent};">
+            <span class="poster-badge">${t.badge}</span>
+            <div class="poster-center">
+              <div class="poster-monogram">D &amp; S</div>
+              <div class="poster-km-title">${t.nameKm}</div>
+            </div>
+            <span class="poster-variant-tag">${t.cat}</span>
+          </div>
+          <div class="tpl-meta">
+            <div>
+              <div class="tpl-name-km">${t.nameKm}</div>
+              <div class="tpl-name-en">${t.nameEn} • ${t.variant}</div>
+            </div>
+            <div class="tpl-actions">
+              <button class="primary" onclick="selectTplAndScroll('${t.id}')">សាកល្បងម៉ូតនេះ</button>
+              <button onclick="openModalWithTpl('${t.id}')">បើកមើលធំ</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.selectTplById = (id) => {
+      const found = TEMPLATES.find(t => t.id === id);
+      if (found) applyTemplateToPreview(found);
+    };
+    window.selectTplAndScroll = (id) => {
+      window.selectTplById(id);
+      resetEnvelopeClosed();
+      document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+    };
+    window.openModalWithTpl = (id) => {
+      window.selectTplById(id);
+      document.getElementById('envelopeModal').classList.add('open');
+    };
+
+    /* Event Bindings */
+    document.getElementById('guestInput').addEventListener('input', (e) => updateGuestDisplay(e.target.value));
+    document.querySelectorAll('.guest-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('guestInput').value = btn.dataset.guest;
+        updateGuestDisplay(btn.dataset.guest);
+      });
+    });
+
+    document.querySelectorAll('#openingStyleGrid button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#openingStyleGrid button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedOpenStyle = btn.dataset.openStyle;
+        const meta = OPENING_META[selectedOpenStyle];
+        document.getElementById('triggerIcon').textContent = meta.icon;
+        document.getElementById('triggerLabel').textContent = meta.label;
+        document.getElementById('openingStyleHint').textContent = meta.hint;
+        resetEnvelopeClosed();
+      });
+    });
+
+    document.getElementById('openEnvelopeTrigger').addEventListener('click', triggerEnvelopeOpen);
+    document.getElementById('replayEnvelopeBtn').addEventListener('click', resetEnvelopeClosed);
+    document.getElementById('closeBackToEnvelopeBtn').addEventListener('click', resetEnvelopeClosed);
+
+    document.querySelectorAll('#innerTabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#innerTabs button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedTab = btn.dataset.tab;
+        renderOpenedTab();
+      });
+    });
+
+    document.querySelectorAll('.device-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const frame = document.getElementById('deviceFrame');
+        frame.classList.remove('tablet', 'desktop');
+        if (btn.dataset.device !== 'phone') frame.classList.add(btn.dataset.device);
+      });
+    });
+
+    document.querySelectorAll('#categoryFilterBar button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryFilterBar button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedCategory = btn.dataset.cat;
+        renderTemplatesGrid();
+      });
+    });
+
+    document.getElementById('openModalShowcaseBtn').addEventListener('click', () => {
+      document.getElementById('envelopeModal').classList.add('open');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('envelopeModal').classList.remove('open');
+    });
+    document.getElementById('envelopeModal').addEventListener('click', (e) => {
+      if (e.target.id === 'envelopeModal') e.target.classList.remove('open');
+    });
+
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => btn.parentElement.classList.toggle('open'));
+    });
+
+    /* Ambient Khmer 2026 Particle Engine */
+    const ambientLayer = document.getElementById('ambientLayer');
+    function spawnAmbient(mode) {
+      ambientLayer.innerHTML = '';
+      if (mode === 'none') return;
+      const icons = mode === 'lotus' ? ['🪷', '🌸', '✨'] : mode === 'lanterns' ? ['🏮', '✨', '🪔'] : ['✨', '⚜️', '💠'];
+      const anim = mode === 'lanterns' ? 'lanternRise' : 'lotus3DFall';
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('span');
+        el.className = 'ambient-particle';
+        el.textContent = icons[i % icons.length];
+        el.style.left = `${(i * 7.3) % 96}%`;
+        el.style.fontSize = `${14 + (i % 4) * 5}px`;
+        el.style.animationName = anim;
+        el.style.animationDuration = `${11 + (i % 6) * 2.5}s`;
+        el.style.animationDelay = `${-(i * 1.4)}s`;
+        ambientLayer.appendChild(el);
+      }
+    }
+    document.querySelectorAll('[data-ambient]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-ambient]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        spawnAmbient(btn.dataset.ambient);
+      });
+    });
+
+    /* Init */
+    applyTemplateToPreview(TEMPLATES[0]);
+    spawnAmbient('lotus');
+  </script>
+</body>
+</html>
